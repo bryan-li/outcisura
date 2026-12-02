@@ -974,7 +974,7 @@ function SectionHeader({
           cursor: 'pointer',
           padding: '2px 6px',
           borderRadius: 'var(--radius-row)',
-          color: active ? 'var(--accent)' : 'var(--fg-faint)'
+          color: active ? 'var(--accent)' : 'var(--fg-muted)'
         }}
       >
         {label}
@@ -1823,8 +1823,9 @@ const sectionHeaderRow: CSSProperties = {
   display: 'flex',
   alignItems: 'center',
   gap: 2,
-  // With the section's own 10px inset, this puts the caret glyph on the same line as the nav icons above.
-  padding: '0 10px',
+  // Pulled 8px left of the folder rows below (2px vs their 10px), so the Library / Folders /
+  // Newly Created headings read as headings rather than as another row in the list.
+  padding: '0 10px 0 2px',
   marginBottom: 2
 }
 
@@ -1833,7 +1834,8 @@ const sectionHeaderText: CSSProperties = {
   fontWeight: 700,
   letterSpacing: '0.04em',
   textTransform: 'uppercase',
-  color: 'var(--fg-faint)'
+  // One step darker than the faint folder hints, so the headings stand apart from the rows.
+  color: 'var(--fg-muted)'
 }
 
 const smallIconButton: CSSProperties = {
